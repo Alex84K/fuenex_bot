@@ -1,3 +1,9 @@
+# Agentic Workflow Anchor
+
+> **Внимание, AI Агент!**
+> Это микросервис Fuenex: Telegram-бот поддержки и генератор PDF (NestJS + Bun).
+> Перед работой ОБЯЗАТЕЛЬНО прочитай `INSTRUCTIONS.md`.
+
 
 Default to using Bun instead of Node.js.
 
