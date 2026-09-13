@@ -2,6 +2,7 @@ import React from "react";
 import { Injectable, Logger } from "@nestjs/common";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { JSDOM } from "jsdom";
+import QRCode from "qrcode";
 import { OfferPdfDocument } from "./offer-pdf-document";
 import type { OfferPdfRequest } from "./dto/offer-pdf-request.dto";
 
@@ -19,8 +20,17 @@ export class OfferPdfService {
   async render(request: OfferPdfRequest): Promise<Buffer> {
     this.logger.log(`Rendering PDF for offer ${request.offer.offerNumber}`);
     try {
+      let qrCodeDataUri: string | null = null;
+      if (request.branding?.enabled && request.branding?.url) {
+        qrCodeDataUri = await QRCode.toDataURL(request.branding.url, {
+          margin: 0,
+          width: 80,
+          errorCorrectionLevel: "M",
+        });
+      }
+
       const buffer = await renderToBuffer(
-        React.createElement(OfferPdfDocument, { request }) as any,
+        React.createElement(OfferPdfDocument, { request, qrCodeDataUri }) as any,
       );
       this.logger.log(`PDF rendered: ${buffer.length} bytes`);
       return Buffer.from(buffer);

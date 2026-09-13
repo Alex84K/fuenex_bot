@@ -56,7 +56,14 @@ export interface OfferPdfDto {
   groups: OfferGroupDto[];
 }
 
+export interface BrandingDto {
+  enabled: boolean;
+  label: string;
+  url: string | null;
+}
+
 export interface OfferPdfRequest {
   company: CompanyPdfDto;
   offer: OfferPdfDto;
+  branding: BrandingDto;
 }

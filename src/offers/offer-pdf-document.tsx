@@ -118,13 +118,27 @@ const styles = StyleSheet.create({
   liItem: { fontSize: 9, lineHeight: 1.2, marginBottom: 2 },
   listContainer: { marginVertical: 2 },
   bullet: { fontSize: 9 },
+  brandContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  brandMark: {
+    fontSize: 8,
+    color: "#9aa5ad",
+  },
+  brandQr: {
+    width: 26,
+    height: 26,
+    marginLeft: 6,
+  },
   footer: {
     position: "absolute",
-    bottom: 30,
+    bottom: 25,
     left: 40,
     right: 40,
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems: "center",
     borderTop: "0.5pt solid #eee",
     paddingTop: 5,
     fontSize: 9,
@@ -271,8 +285,13 @@ const PositionBlock = ({ position, idx, isFirst }: { position: OfferPositionDto;
 
 // --- main document ---
 
-export const OfferPdfDocument = ({ request }: { request: OfferPdfRequest }) => {
-  const { company, offer } = request;
+export interface OfferPdfDocumentProps {
+  request: OfferPdfRequest;
+  qrCodeDataUri?: string | null;
+}
+
+export const OfferPdfDocument = ({ request, qrCodeDataUri }: OfferPdfDocumentProps) => {
+  const { company, offer, branding } = request;
 
   return (
     <Document producer={PDF_PRODUCER} creator={PDF_PRODUCER}>
@@ -456,6 +475,20 @@ export const OfferPdfDocument = ({ request }: { request: OfferPdfRequest }) => {
         {/* ── FOOTER ── */}
         <View style={styles.footer} fixed>
           <Text>{company.name}</Text>
+          {branding?.enabled && (
+            <View style={styles.brandContainer}>
+              <Text style={styles.brandMark}>{branding.label}</Text>
+              {qrCodeDataUri ? (
+                <View
+                  render={({ pageNumber, totalPages }) =>
+                    pageNumber === totalPages ? (
+                      <Image src={qrCodeDataUri} style={styles.brandQr} />
+                    ) : null
+                  }
+                />
+              ) : null}
+            </View>
+          )}
           <Text render={({ pageNumber, totalPages }) => `S. ${pageNumber} / ${totalPages}`} />
         </View>
       </Page>
