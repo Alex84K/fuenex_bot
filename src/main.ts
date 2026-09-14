@@ -40,6 +40,7 @@ async function bootstrap() {
       const allowedOrigins = [
         "https://home-build.smartsoftsystem.de",
         "https://fuenex.de",
+        "https://fliesenflow.de",
         "http://localhost:5173",
         "http://localhost:5174",
         "http://localhost:3000",
