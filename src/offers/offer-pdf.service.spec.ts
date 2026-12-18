@@ -66,7 +66,7 @@ describe("OfferPdfService with QR Branding", () => {
     },
     branding: {
       enabled: true,
-      label: "Erstellt mit fuenex",
+      label: "Erstellt mit FUENEX Tiles",
       url: "https://fuenex.de/r?c=123e4567-e89b-12d3-a456-426614174000",
     },
   };
@@ -82,7 +82,7 @@ describe("OfferPdfService with QR Branding", () => {
       ...baseRequest,
       branding: {
         enabled: false,
-        label: "Erstellt mit fuenex",
+        label: "Erstellt mit FUENEX Tiles",
         url: null,
       },
     };
